@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="m3udKlBKIqXAw8P7tthGxr">
+<head data-page-node-id="12d6EaZsywBzVXudCj24b9">
+  <meta charset="UTF-8" data-page-node-id="8b01KwUSVcb4F09EBfSr3N" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="82qNiwf9ThK5zGTaNFwAiE" />
+  <meta name="theme-color" content="#f5f6f8" data-page-node-id="hzthtCDa01yqEI2y1KF7gF" />
+  <title>模玩账本</title>
+  <link rel="stylesheet" href="styles.css" data-page-node-id="4MSyXwQXditS5LqjPC8WP7" />
+  <script src="workbuddy-cloud-sdk.js"></script>
+</head>
+<body data-page-node-id="kUn4N5gGIEFuwOKckxgMoi">
+  <div id="loginView" class="login-view" data-page-node-id="68FMxjFGtUpeumOTQ8vDEM">
+    <div class="login-card" data-page-node-id="XKSubCLUaAUpXRyBYgbHGy">
+      <div class="brand-mark" data-page-node-id="XvCJUSJsG46k5pfaNcTENW">
+        <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" data-page-node-id="WkzC6cl6Ze1orqajFdzWIg">
+          <path d="M24 4 42 14v20L24 44 6 34V14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" data-page-node-id="egCY8FoQgf271uEycY9eUN"/>
+          <path d="M6 14l18 10 18-10M24 24v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" data-page-node-id="pbypKsZEkgEWfc29g7bQjA"/>
+        </svg>
+      </div>
+      <h1 data-page-node-id="papXuFUCc3ygt3naYXAtgk">模玩账本</h1>
+      <p class="login-sub" data-page-node-id="UDqUzBkAUdb2vzC4TQfGoP">记录每一次入手，也算清每一次回血</p>
+
+      <div class="login-tabs">
+        <button id="tabOtp" class="login-tab active" type="button">验证码登录</button>
+        <button id="tabPwd" class="login-tab" type="button">密码登录</button>
+      </div>
+
+      <div id="paneOtp">
+        <label class="field-label" for="loginPhone" data-page-node-id="ucHxcdFGXEH2eKEIjYcGHL">手机号</label>
+        <input id="loginPhone" class="input" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="tel" data-page-node-id="Z1pYBmmA6B4RsTunHEbZO9" />
+        <div id="phoneError" class="field-error" hidden data-page-node-id="EaiCAgKDiJosSNlDIZ3aQc">请输入正确的 11 位手机号</div>
+
+        <label class="field-label" for="loginCode" data-page-node-id="7VczhJouUhcAQHMUcNsexQ">验证码</label>
+        <div class="code-row" data-page-node-id="93ortAGRgnjWVzSRR9H9vJ">
+          <input id="loginCode" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="短信验证码" autocomplete="one-time-code" data-page-node-id="jO5sUi3CA9yAO1MeLQwCIR" />
+          <button id="sendCodeBtn" class="btn btn-ghost" type="button" data-page-node-id="Lk5tfEQq7BY1WPixMwHZb5">获取验证码</button>
+        </div>
+
+        <div class="form-row two">
+          <div class="form-item">
+            <label class="field-label" for="signupPwd">设置密码</label>
+            <input id="signupPwd" class="input" type="password" placeholder="至少 6 位" autocomplete="new-password" />
+          </div>
+          <div class="form-item">
+            <label class="field-label" for="signupPwd2">确认密码</label>
+            <input id="signupPwd2" class="input" type="password" placeholder="再输一次" autocomplete="new-password" />
+          </div>
+        </div>
+        <p class="pwd-hint">首次注册必填；已有账号填一次，之后就能用密码登录</p>
+
+        <button id="loginBtn" class="btn btn-primary btn-block" type="button" data-page-node-id="sTLsey7EZXItTUZ1Rkijod">登录 / 注册</button>
+        <div id="loginError" class="login-error" hidden data-page-node-id="dCOr37iQdlVERNKlacEVId"></div>
+      </div>
+
+      <div id="panePwd" hidden>
+        <label class="field-label" for="pwdPhone">手机号</label>
+        <input id="pwdPhone" class="input" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="tel" />
+
+        <label class="field-label" for="pwdPassword">密码</label>
+        <input id="pwdPassword" class="input" type="password" placeholder="登录密码" autocomplete="current-password" />
+
+        <button id="pwdLoginBtn" class="btn btn-primary btn-block" type="button">登录</button>
+        <div id="pwdError" class="login-error" hidden></div>
+      </div>
+
+      <p class="login-foot" data-page-node-id="Z89LIz4sE2r8KjUv7ZUxkH">记录云端保存，只有你自己的账号能查看</p>
+    </div>
+  </div>
+
+  <div id="mainView" class="main-shell" hidden data-page-node-id="9Ff5YcQlKwDlxS59ZHdWFz">
+    <header class="topbar" data-page-node-id="e4xELlVk9VsYNfxG16r2Vt">
+      <div class="topbar-title" data-page-node-id="wPo7mw3s4HhOZWxl383n3d">
+        <span class="topbar-logo" data-page-node-id="EHw0ZEskm5qc8bjZt1kQCe">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" data-page-node-id="qESorS6DSTSBbmrEKM1vAT">
+            <path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" data-page-node-id="IywnMH58Az1WUA2uDHRtyk"/>
+            <path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" data-page-node-id="YElaI0JzYSkcWJiwnl8ZIM"/>
+          </svg>
+        </span>
+        <span data-page-node-id="ePYlDGUybGKUoJJCLSsr50">模玩账本</span>
+      </div>
+      <div id="topbarStat" class="topbar-stat" data-page-node-id="qpyTGIbleprSFkIEINYc6h">已记录 0 件</div>
+    </header>
+
+    <main class="content" data-page-node-id="WVqE4z2nRLC65KS9sS1sJg">
+      <section id="tab-add" class="tab-panel" data-page-node-id="RDGf7kDfawOPyUyXOwKDfk">
+        <div id="editBanner" class="edit-banner" hidden data-page-node-id="RAYHTuT242QAp9SWm9g8qn">
+          <span data-page-node-id="Rsdaww22RDfeJjfMbk4lgH">正在编辑记录</span>
+          <button id="cancelEditBtn" class="link-btn" type="button" data-page-node-id="6AGmfHWbt90hpEeTRWQ0Nl">取消编辑</button>
+        </div>
+
+        <form id="addForm" class="card form-card" autocomplete="off" data-page-node-id="Mt0UzwiUByVSwSjIf8FQgI">
+          <div class="form-item" data-page-node-id="zKKlucHU46kUK6UXKacBsA">
+            <label class="field-label" for="fBrand" data-page-node-id="fgHxl6dMTcYrUo90sm1pJY">品牌</label>
+            <input id="fBrand" class="input" list="brandOptions" data-page-node-id="Ec9UHCO3RlzhHVQ8QLh0gc" />
+            <datalist id="brandOptions" data-page-node-id="Tfw24g2z4mnesOFAurWX9I"></datalist>
+          </div>
+
+          <div class="form-item" data-page-node-id="dHHti45OVZ1hmTqk0DXodu">
+            <label class="field-label" for="fName" data-page-node-id="odGCVZUQGCe2b6To6jk971">产品名称 <span class="required" data-page-node-id="GHRFXDp1R1ZSxPm3mT9Ax8">*</span></label>
+            <input id="fName" class="input" required data-page-node-id="CqZrv4Ixw4QHJBYRk23M0d" />
+          </div>
+
+          <div class="form-item" data-page-node-id="YLCcvAiPVd3GevK4e5kzoz">
+            <label class="field-label" for="fCode" data-page-node-id="prYPE03B9m5FHzV2jPoRI7">产品编号</label>
+            <input id="fCode" class="input" data-page-node-id="PqADGKCoD6sXyRorIWfzwf" />
+          </div>
+
+          <div class="form-item" data-page-node-id="KuigaHHc7DYGXRXr7PP0qZ">
+            <label class="field-label" for="fPrice" data-page-node-id="auzDTHVC7U0QXwoiqbCFqX">入手价格 <span class="required" data-page-node-id="HtAsKYkWEUwjK3ExCr64Gt">*</span></label>
+            <div class="money-input" data-page-node-id="pdc6VzTtHhzfHVzQ58FFB9">
+              <span data-page-node-id="WMeKAYDan5k1dNbpfwbiIB">¥</span>
+              <input id="fPrice" class="input" type="number" inputmode="decimal" step="0.01" min="0" required data-page-node-id="JW2yEPJrpFtobolvPGoxRJ" />
+            </div>
+          </div>
+
+          <div class="form-item" data-page-node-id="PfqO6NSiN4QaPnTALMJ7ll">
+            <label class="field-label" for="fDate" data-page-node-id="va24Qcn9S57kBmF7DkwVUI">购买日期 <span class="required" data-page-node-id="6JiuJTHsFil4gcDLKCL3Ml">*</span></label>
+            <input id="fDate" class="input" type="date" required data-page-node-id="azwcxbQ9afwVEdqZYIYVCb" />
+          </div>
+
+          <button id="saveBtn" class="btn btn-primary btn-block" type="submit" data-page-node-id="Gt0LFLOMdEamVd0zr9UrIl">保存记录</button>
+        </form>
+      </section>
+
+      <section id="tab-warehouse" class="tab-panel" hidden data-page-node-id="ZgDp1q5gfjH54qKpcn76KT">
+        <div class="search-box warehouse-search">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="编号 / 名称 / 品牌 / 系列" autocomplete="off" />
+          <button id="clearSearchBtn" class="search-clear" type="button" hidden aria-label="清空搜索">×</button>
+        </div>
+        <div id="searchHint" class="search-hint" hidden></div>
+        <div id="warehouseSummary" class="mini-summary" data-page-node-id="HGo1D3geDcc1kHQTqRcS14"></div>
+        <div class="warehouse-layout" data-page-node-id="5urvJZmEREXohBEY1QnSMm">
+          <aside id="brandSidebar" class="brand-sidebar" data-page-node-id="EYkvfAtAYbDtNW1dCUAfVn"></aside>
+          <div class="warehouse-main" data-page-node-id="x894VU5EjQH5QFvAzveQHm">
+            <div class="filter-row" id="statusFilter" data-page-node-id="JFikuB0MUclnmZ3IBz4bfG">
+              <button class="chip active" data-status="all" type="button" data-page-node-id="HmIaQovDzvqfbGqOIRzYyX">全部</button>
+              <button class="chip" data-status="holding" type="button" data-page-node-id="Bnuat6UNH5PdS4ZHPVSKxM">持有中</button>
+              <button class="chip" data-status="sold" type="button" data-page-node-id="WzLCvhGNGQCUutiEmTxKm9">已转卖</button>
+            </div>
+            <div id="warehouseList" class="group-list" data-page-node-id="HmSgFcTpksULECPpsj6npE"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-stats" class="tab-panel" hidden data-page-node-id="zntRVUOgkVN5HZMVXCgZXJ">
+        <div id="statCards" class="stat-grid" data-page-node-id="1zBFhds64EKt4VD600684t"></div>
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <div id="chartMonthLabel" class="chart-title">—</div>
+              <div id="chartMonthTotal" class="chart-sub">—</div>
+            </div>
+          </div>
+          <div id="monthChart" class="month-chart"></div>
+        </div>
+        <div class="card block-card" data-page-node-id="uPuxpqQRq1iksHXjbLxHY2">
+          <h3 id="brandBreakdownTitle" data-page-node-id="XFF7lwnPaMC9YGdJuD2onQ">品牌花费排行</h3>
+          <div id="brandBreakdown" class="breakdown" data-page-node-id="VXCqhU1BZ7NGGDCEiOwnQm"></div>
+        </div>
+      </section>
+
+      <section id="tab-me" class="tab-panel" hidden data-page-node-id="mEiNwQWgR0jduDYmI87hFx">
+        <div class="card profile-card" data-page-node-id="Z8HyRYpNEMzeOWFAGiB6et">
+          <div id="avatar" class="avatar" data-page-node-id="DpTyOVcYe77XaLuGaHDg5Z">玩</div>
+          <div data-page-node-id="4SiqhWoD2pSDhzu2OlEB79">
+            <div id="userName" class="profile-name" data-page-node-id="WEyhBZY2rQYkzftsP5Y1eh">已登录</div>
+          </div>
+        </div>
+        <div class="card action-card" data-page-node-id="xkVJfbBATcdUp9LVIyzxHC">
+          <button id="exportBtn" class="action-row" type="button" data-page-node-id="1wBbFTyn2rkH1BMUSYUfjC">
+            <span data-page-node-id="uWVdIrqvwvuICTVyLAUaQL">导出 CSV 备份</span><span class="arrow" data-page-node-id="kajDT2gzaz9O1TYICo1oy8">›</span>
+          </button>
+          <button id="logoutBtn" class="action-row" type="button" data-page-node-id="TjTKRQIR9PyaGl2lvW9qDs">
+            <span data-page-node-id="o4TXKUZZ2zEMmZXgkBcOSS">退出登录</span><span class="arrow" data-page-node-id="WkytGH86JqmYwCUbtPi8C7">›</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" data-page-node-id="vNNRkXXf9wzvrLBZ0HZhPr">
+      <button class="tab active" data-tab="add" type="button" data-page-node-id="T8A0887GIp6Bm5ZI0qVMnb">
+        <svg viewBox="0 0 24 24" aria-hidden="true" data-page-node-id="t7dBKfJCV7qMGHTZi1NHxd"><path d="M12 4v16M4 12h16" data-page-node-id="wnGhsN4IQ6tQ4bdFBgvoLJ"/></svg>
+        <span data-page-node-id="kDvsjwIyg6cJHn7NsMBm8g">录入</span>
+      </button>
+      <button class="tab" data-tab="warehouse" type="button" data-page-node-id="MzFFofBcgEfZMgMMEeBxi6">
+        <svg viewBox="0 0 24 24" aria-hidden="true" data-page-node-id="DBBWEr9XC6GyAPv3YPJZ7E"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10" data-page-node-id="ImGH1YW47GsXvMbvaXQIDC"/></svg>
+        <span data-page-node-id="dOZAdx04SMhvhukHyZnhmH">仓库</span>
+      </button>
+      <button class="tab" data-tab="stats" type="button" data-page-node-id="81Is8DAoscAP3HBoINf88P">
+        <svg viewBox="0 0 24 24" aria-hidden="true" data-page-node-id="bjvmYl11BFp81BFQ9S6be1"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3" data-page-node-id="3CsmQI2RqwP2vh1UFySZbT"/></svg>
+        <span data-page-node-id="yLnXXL7JXtxDqiD28U4qrF">统计</span>
+      </button>
+      <button class="tab" data-tab="me" type="button" data-page-node-id="x32P5oEHGyPZcj6zxDKoxZ">
+        <svg viewBox="0 0 24 24" aria-hidden="true" data-page-node-id="foE9J6LsWoNDcA5EfyXTSm"><circle cx="12" cy="8" r="3.6" data-page-node-id="ANs0SMYVWv0o1gE31nEdCl"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5" data-page-node-id="iGx2mNfCFx31YOeCDrvGR5"/></svg>
+        <span data-page-node-id="bygLtgL8V9AFafERZqeKez">我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="detailMask" class="sheet-mask" hidden data-page-node-id="dEjL58CljAdwovqULYZMew">
+    <div id="detailSheet" class="sheet" role="dialog" aria-modal="true" data-page-node-id="CWgyB9Aao2WVexANnBCL90">
+      <div class="sheet-head" data-page-node-id="OpY5F5J71zritCUwDK4hNC">
+        <div data-page-node-id="g6fxKCBNActSwkothoppcN">
+          <div id="detailBrand" class="sheet-brand" data-page-node-id="Ljc50j67OAVdazPGC8xhJk"></div>
+          <h3 id="detailName" data-page-node-id="Av4bSep46HbopInfvTC21y"></h3>
+        </div>
+        <button id="closeDetailBtn" class="icon-btn" type="button" aria-label="关闭" data-page-node-id="WwE54NVGx5HxVop88VP5Q6">×</button>
+      </div>
+      <div id="photoStrip" class="photo-strip"></div>
+      <input id="photoInput" type="file" accept="image/*" hidden />
+      <div id="detailBody" class="sheet-body" data-page-node-id="K8dyn8TVARwl6q7BrK4Shc"></div>
+
+      <div class="ledger-section" data-page-node-id="bO7aLGtk4M9OUox6RHWXnQ">
+        <div class="ledger-title" data-page-node-id="vzn58fgNbox3A8UedTZPsI">入手流水<span data-page-node-id="VOY6mArA3hDhACPaCdB7pF">每次买了几件、花了多少，按时间顺序排列</span></div>
+        <div id="buyTimeline" data-page-node-id="n28nwa5OM6JotojxwVBMtd"></div>
+        <div class="form-row three" data-page-node-id="PPTNASZU5gKChf2rCXZCJW">
+          <div class="form-item" data-page-node-id="REgLhzJy0JzxgQrC4qfDUy">
+            <label class="field-label" for="addBuyDate" data-page-node-id="TJHpETvo0MTA1pIsHBCh58">日期</label>
+            <input id="addBuyDate" class="input" type="date" data-page-node-id="nTponxEFbouHrAT3pZv66N" />
+          </div>
+          <div class="form-item" data-page-node-id="fd0LomewCDD3nz9obMrZdR">
+            <label class="field-label" for="addBuyPrice" data-page-node-id="WihzimVBgpD6vuQdwpdRQm">本次花费</label>
+            <input id="addBuyPrice" class="input" type="number" inputmode="decimal" step="0.01" min="0" data-page-node-id="j6cnPslvsJvAodfocvNbKB" />
+          </div>
+          <div class="form-item" data-page-node-id="GRVhf432mWE4FH3RjBTE7S">
+            <label class="field-label" for="addBuyQty" data-page-node-id="sIHOE3zFFSkwsR6MjsioyL">件数</label>
+            <input id="addBuyQty" class="input" type="number" inputmode="numeric" step="1" min="1" value="1" data-page-node-id="tG0itu6vQnA997xIIxKuMC" />
+          </div>
+        </div>
+        <button id="addBuyBtn" class="btn btn-soft btn-block" type="button" data-page-node-id="BQN1gHmXCN299DOFlP13Hg">追加一笔入手</button>
+      </div>
+
+      <div class="ledger-section" data-page-node-id="NNu5n38ytMVjKMbtQamh10">
+        <div class="ledger-title" data-page-node-id="YDDR5Li8tyT1tmkUg7yEEj">转卖流水<span data-page-node-id="2jOXbCKyuH1YZ9Kytna3OG">可以只卖其中几件，填本次回收总价</span></div>
+        <div id="sellTimeline" data-page-node-id="JcUSA5HRsK6XH7tyw8uPD1"></div>
+        <div class="form-row three" data-page-node-id="uUHV5aGxAN3QxKN3xtUPQN">
+          <div class="form-item" data-page-node-id="kWAvetohaMAVUbgcOnTm5U">
+            <label class="field-label" for="saleDate" data-page-node-id="xZgeQp8pcpz81iDTFgR619">日期</label>
+            <input id="saleDate" class="input" type="date" data-page-node-id="rxiBf9H9XB1xAKeyyKWEGR" />
+          </div>
+          <div class="form-item" data-page-node-id="asxRBL4ob7Z63pd2AijQpd">
+            <label class="field-label" for="salePrice" data-page-node-id="4QFhvdUA7HBav5QdikgF1B">本次回收</label>
+            <input id="salePrice" class="input" type="number" inputmode="decimal" step="0.01" min="0" data-page-node-id="YqFHpI2QWK4ezzwJL6QAP6" />
+          </div>
+          <div class="form-item" data-page-node-id="yDDAvadK9szpvrr8RIYhpP">
+            <label class="field-label" for="saleQty" data-page-node-id="5EIgVCeaozuMAlisiHFzwv">件数</label>
+            <input id="saleQty" class="input" type="number" inputmode="numeric" step="1" min="1" value="1" data-page-node-id="ipAAGGDPQAmDqQPOjKGHiB" />
+          </div>
+        </div>
+        <button id="markSoldBtn" class="btn btn-primary btn-block" type="button" data-page-node-id="yrQ7rPAkgc5HN6w45B4VXm">记录一笔转卖</button>
+      </div>
+
+      <div class="sheet-actions" data-page-node-id="orsI9JWiLAsG0sXcetqdU6">
+        <button id="editItemBtn" class="btn btn-soft" type="button" data-page-node-id="iOkXk0Qj0NjBVq18t9L6qM">编辑</button>
+        <button id="undoSaleBtn" class="btn btn-soft" type="button" hidden data-page-node-id="JCdz4PM32fCAY7qF4FaWFF">撤销最近转卖</button>
+        <button id="deleteItemBtn" class="btn btn-danger" type="button" data-page-node-id="GcjPAcZd9S6awDYjD1Puvd">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cropMask" class="crop-mask" hidden>
+    <div class="crop-panel">
+      <div class="crop-title">调整图片</div>
+      <div id="cropStage" class="crop-stage">
+        <img id="cropImg" alt="" />
+        <div class="crop-grid"></div>
+      </div>
+      <div class="crop-zoom-row">
+        <span>缩放</span>
+        <input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1" />
+      </div>
+      <div class="crop-actions">
+        <button id="cropCancelBtn" class="btn btn-soft" type="button">取消</button>
+        <button id="cropOkBtn" class="btn btn-primary" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photoView" class="photo-view" hidden>
+    <img id="photoViewImg" alt="" />
+    <button id="photoViewClose" class="icon-btn photo-view-close" type="button" aria-label="关闭">×</button>
+    <button id="photoViewDelete" class="btn btn-danger photo-view-del" type="button">删除这张</button>
+  </div>
+
+  <div id="toast" class="toast" hidden data-page-node-id="FIVEdl16Gsmg2n0HOku7IA"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
